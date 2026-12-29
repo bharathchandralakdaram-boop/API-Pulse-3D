@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>API Pulse — API testing workbench</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">⌁</span><span>api<span class="accent">pulse</span><small>API WORKBENCH</small></span></a>
+    <div class="workspace"><span class="workspace-icon">◈</span><span><strong>My workspace</strong><small>Local environment</small></span><span class="workspace-check">●</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-scroll="top"><span>▦</span>Overview</button>
+    <button class="nav" data-scroll="request"><span>⌘</span>Request console</button>
+    <button class="nav" data-scroll="history"><span>◴</span>Request history</button>
+    <div class="nav-label collections-label">SCENARIO LIBRARY <span>9</span></div>
+    <div id="scenario-list" class="scenario-list"></div>
+    <div class="sidebar-footer"><span class="status-dot"></span><div><strong>Demo service</strong><small id="service-status">Checking connection…</small></div></div>
+  </aside>
+  <div class="main">
+    <header class="topbar" id="top"><div class="breadcrumbs"><button class="mobile-menu icon-button" id="mobile-menu" aria-label="Toggle navigation">☰</button><span>Workspace</span><span class="slash">/</span><strong>API testing</strong></div><div class="top-actions"><span class="environment"><span class="status-dot"></span> Local Sandbox</span><a class="icon-button repo-link" href="https://github.com/bharathchandralakdaram-boop/API-TESTING-AND-ERROR-HANDLING" target="_blank" rel="noopener" aria-label="View GitHub repository"><span>↗</span> GitHub</a></div></header>
+    <main class="content">
+      <section class="intro">
+        <div><div class="eyebrow"><span></span> DEVELOPER TOOLKIT</div><h1>Control your <em>API flow.</em></h1><p>Build requests, inspect responses and understand failures in real time.</p></div>
+        <button id="intro-run" class="primary intro-run"><span>▷</span> Run demo request</button>
+      </section>
+      <section class="hero-grid">
+        <article class="panel topology">
+          <div class="panel-head"><div><div class="section-kicker"><span class="live-dot"></span> LIVE VISUALIZATION</div><h2>Request topology</h2></div><button id="reset-view" class="subtle-button" title="Reset 3D view">⟳ Reset view</button></div>
+          <div class="scene-wrap"><canvas id="network" aria-label="Interactive three-dimensional network showing client, gateway, API and response" tabindex="0"></canvas><div class="scene-tag"><span>◉</span> <span id="scene-status">Ready to transmit</span></div><div class="scene-hint">Drag to orbit · Scroll to zoom · Click a node</div><div id="node-info" class="node-info" aria-live="polite"><strong>API Gateway</strong><span>Routes the incoming request</span></div></div>
+          <div class="topology-footer"><div class="legend"><span><i class="legend-blue"></i> Request</span><span><i class="legend-green"></i> Success</span><span><i class="legend-red"></i> Error</span></div><span class="technical">3D PIPELINE</span></div>
+        </article>
+        <article class="panel telemetry"><div class="panel-head"><div><div class="section-kicker"><span class="live-dot"></span> SESSION TELEMETRY</div><h2>Performance</h2></div><button id="clear-session" class="icon-button" title="Clear session" aria-label="Clear session">↻</button></div>
+          <div class="metrics"><div class="metric"><span class="metric-icon blue">↗</span><div><small>Total requests</small><strong id="metric-total">0</strong></div></div><div class="metric"><span class="metric-icon green">✓</span><div><small>Successful</small><strong id="metric-success">0</strong></div></div><div class="metric"><span class="metric-icon red">!</span><div><small>Errors</small><strong id="metric-errors">0</strong></div></div><div class="metric"><span class="metric-icon violet">⌁</span><div><small>Avg latency</small><strong id="metric-latency">—</strong></div></div></div>
+          <div class="latency-title"><span>Response time</span><small>LAST 12 REQUESTS</small></div><canvas id="latency-chart" aria-label="Recent response latency chart"></canvas><div class="chart-labels"><span>Earlier</span><span>Latest</span></div>
+        </article>
+      </section>
+      <section class="quick-row" aria-label="Quick test scenarios"><button class="quick selected" data-scenario="users"><i class="quick-icon green">✓</i><span><strong>Success</strong><small>200 OK</small></span><b>↗</b></button><button class="quick" data-scenario="missing"><i class="quick-icon orange">!</i><span><strong>Not found</strong><small>404 Client error</small></span><b>↗</b></button><button class="quick" data-scenario="server"><i class="quick-icon red">×</i><span><strong>Server error</strong><small>500 Internal error</small></span><b>↗</b></button><button class="quick" data-scenario="timeout"><i class="quick-icon violet">◷</i><span><strong>Timeout</strong><small>Slow response</small></span><b>↗</b></button></section>
+      <section class="console-grid" id="request">
+        <article class="panel console"><div class="panel-head"><div><div class="section-kicker">REQUEST BUILDER</div><h2>Send a request</h2></div><span class="pill" id="expected-pill">EXPECTED 200</span></div>
+          <form id="request-form"><label class="field-label" for="endpoint">Endpoint</label><div class="url-row"><select id="method" aria-label="HTTP method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select><input id="endpoint" type="text" value="/api/demo/users" spellcheck="false" aria-label="API endpoint"><button class="primary send" id="send" type="submit">Send <span>↗</span></button></div>
+          <div class="request-meta"><span id="scenario-description">Retrieve a collection of users.</span><label for="timeout">Timeout <input id="timeout" type="number" min="100" max="60000" step="100" value="5000"> ms</label></div>
+          <div class="tabs" role="tablist" aria-label="Request configuration"><button type="button" role="tab" aria-selected="true" aria-controls="body-editor" class="tab active" data-request-tab="body">Body</button><button type="button" role="tab" aria-selected="false" aria-controls="headers-editor" class="tab" data-request-tab="headers">Headers</button></div>
+          <div class="editor-wrap"><textarea id="body-editor" aria-label="Request body" spellcheck="false" placeholder="JSON request body"></textarea><textarea id="headers-editor" aria-label="Request headers" spellcheck="false" hidden placeholder="Content-Type: application/json">Accept: application/json</textarea></div>
+          <div class="request-footer"><span class="muted" id="editor-hint">GET requests do not send a body.</span><button id="format-body" type="button" class="text-button">Format JSON</button></div><div id="validation-error" class="validation-error" role="alert" hidden></div>
+          </form>
+        </article>
+        <article class="panel response"><div class="panel-head"><div><div class="section-kicker">RESPONSE INSPECTOR</div><h2>Response</h2></div><button class="subtle-button" id="copy-response" disabled>▣ Copy</button></div>
+          <div class="response-stats"><span id="status-badge" class="response-badge idle"><i></i> Awaiting request</span><span id="response-duration">— ms</span><span id="response-size">— B</span></div>
+          <div class="tabs" role="tablist" aria-label="Response view"><button class="tab active" role="tab" aria-selected="true" aria-controls="response-code" data-response-tab="body">Body</button><button class="tab" role="tab" aria-selected="false" aria-controls="response-code" data-response-tab="headers">Headers</button><button class="tab" role="tab" aria-selected="false" aria-controls="response-code" data-response-tab="diagnostics">Diagnostics</button></div>
+          <div class="response-content" id="response-content"><pre id="response-code"><span class="empty-response"><span class="empty-glyph">〈 / 〉</span><strong>No response yet</strong><small>Send a request to inspect its response here.</small></span></pre></div>
+          <div class="response-footer" id="response-footer" aria-live="polite"><span>Ready to receive a response</span><span class="technical">JSON / TEXT</span></div>
+        </article>
+      </section>
+      <section class="panel history" id="history"><div class="panel-head"><div><div class="section-kicker">ACTIVITY LOG</div><h2>Request history</h2></div><button id="clear-history" class="subtle-button">Clear history</button></div><div class="history-table"><table><thead><tr><th>METHOD</th><th>ENDPOINT</th><th>STATUS</th><th>LATENCY</th><th>TIME</th><th></th></tr></thead><tbody id="history-body"><tr><td colspan="6" class="empty-history">No requests in this session. Run a scenario to get started.</td></tr></tbody></table></div></section>
+      <footer class="footer"><span>API Pulse · API Testing & Error Handling</span><span>Demo endpoints are simulated. External requests require CORS permission.</span></footer>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status" class="toast" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
